@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<title>alpha-Pinene — Local Target Prediction</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#0f1613; --panel:#161f1b; --panel2:#1c2622; --line:#2a3733;
+  --ink:#eef3ef; --ink-dim:#9fb0a8; --accent:#6fd9a0; --accent2:#3fa9c9;
+  --warn:#e0a951;
+  --mono:'JetBrains Mono','SFMono-Regular',Consolas,monospace;
+  --sans:'Inter','Helvetica Neue',Arial,sans-serif;
+  --serif:'Newsreader','Georgia',serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 24px 80px}
+header.top{display:flex;justify-content:space-between;align-items:flex-end;
+  border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:28px;flex-wrap:wrap;gap:12px}
+.brand{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--serif);font-weight:500;font-size:34px;margin:4px 0 0}
+.sub{color:var(--ink-dim);font-size:13px;margin-top:6px}
+.compound-nav{display:flex;gap:8px;flex-wrap:wrap}
+.compound-nav a{font-family:var(--mono);font-size:12px;color:var(--ink-dim);
+  border:1px solid var(--line);padding:6px 10px;border-radius:6px;text-decoration:none}
+.compound-nav a.active{color:var(--bg);background:var(--accent);border-color:var(--accent)}
+
+.grid-top{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+@media(max-width:820px){.grid-top{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.panel h2{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-dim);margin:0 0 14px}
+.panel h2 span{color:var(--accent)}
+.mol2d{width:100%;background:#fff;border-radius:6px;display:block}
+#viewer_HOLDER{height:340px;border-radius:6px;background:#0a0f0d;position:relative}
+.viewer-tag{position:absolute;bottom:8px;right:10px;font-family:var(--mono);font-size:10px;
+  color:var(--ink-dim);background:rgba(0,0,0,.4);padding:2px 6px;border-radius:4px}
+
+.desc-table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:13px}
+.desc-table td{padding:6px 4px;border-bottom:1px solid var(--line)}
+.desc-table td:first-child{color:var(--ink-dim)}
+.desc-table td:last-child{text-align:right;color:var(--ink)}
+
+.panel.full{margin-bottom:20px}
+.donut-row{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.legend{font-family:var(--mono);font-size:12px;display:flex;flex-direction:column;gap:6px}
+.legend .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px}
+
+table.targets{width:100%;border-collapse:collapse;font-size:13px}
+table.targets thead th{text-align:left;font-family:var(--mono);font-size:11px;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--ink-dim);border-bottom:1px solid var(--line);padding:8px 8px}
+table.targets tbody td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+table.targets tbody tr:hover{background:var(--panel2)}
+.rank{font-family:var(--mono);color:var(--ink-dim)}
+.pbar-wrap{width:120px;height:8px;background:#0a0f0d;border-radius:4px;overflow:hidden;display:inline-block;vertical-align:middle;margin-right:8px}
+.pbar{height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent))}
+.pval{font-family:var(--mono);font-size:12px}
+.tclass{display:inline-block;font-size:10.5px;font-family:var(--mono);color:var(--ink-dim);
+  border:1px solid var(--line);border-radius:10px;padding:1px 8px;margin-top:3px}
+.note{color:var(--ink-dim);font-size:11.5px;margin-top:4px;max-width:340px}
+.uniprot{font-family:var(--mono);font-size:11px;color:var(--accent2)}
+
+.disclaimer{background:var(--panel2);border:1px solid var(--warn);border-left:4px solid var(--warn);
+  border-radius:8px;padding:14px 16px;font-size:12.5px;color:var(--ink-dim);margin-top:24px}
+.disclaimer b{color:var(--warn)}
+footer{margin-top:40px;font-family:var(--mono);font-size:11px;color:var(--ink-dim);
+  border-top:1px solid var(--line);padding-top:14px}
+</style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/3Dmol/2.0.4/3Dmol-min.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="brand">Local Target Prediction &middot; RDKit similarity engine</div>
+      <h1>alpha-Pinene</h1>
+      <div class="sub">SMILES: <code>CC1=CCC2CC1C2(C)C</code> &middot; C10H16 monoterpene</div>
+    </div>
+    <nav class="compound-nav"><a href="alpha-Pinene_report.html" class="active">alpha-Pinene</a><a href="beta-Phellandrene_report.html" class="">beta-Phellandrene</a><a href="Camphene_report.html" class="">Camphene</a></nav>
+  </header>
+
+  <div class="grid-top">
+    <div class="panel">
+      <h2><span>01</span> 2D Structure</h2>
+      <img class="mol2d" src="data:image/png;base64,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" alt="2D structure of alpha-Pinene">
+    </div>
+    <div class="panel">
+      <h2><span>02</span> 3D Conformer (MMFF-optimized, interactive)</h2>
+      <div id="viewer_HOLDER"><div class="viewer-tag">drag to rotate &middot; scroll to zoom</div></div>
+    </div>
+  </div>
+
+  <div class="grid-top">
+    <div class="panel">
+      <h2><span>03</span> Physicochemical Descriptors</h2>
+      <table class="desc-table"><tr><td>Formula</td><td>C10H16</td></tr><tr><td>MW (g/mol)</td><td>136.24</td></tr><tr><td>LogP (Crippen)</td><td>3.0</td></tr><tr><td>TPSA (A^2)</td><td>0.0</td></tr><tr><td>H-bond donors</td><td>0</td></tr><tr><td>H-bond acceptors</td><td>0</td></tr><tr><td>Rotatable bonds</td><td>0</td></tr><tr><td>Ring count</td><td>3</td></tr><tr><td>Fraction Csp3</td><td>0.8</td></tr><tr><td>Heavy atoms</td><td>10</td></tr></table>
+    </div>
+    <div class="panel">
+      <h2><span>04</span> Predicted Target Classes</h2>
+      <div class="donut-row"><svg width="160" height="160" viewBox="0 0 160 160"><circle cx="80" cy="80" r="60" fill="none" stroke="#6fd9a0" stroke-width="26" stroke-dasharray="50.27 376.99" stroke-dashoffset="0.00" transform="rotate(-90 80 80)"/><circle cx="80" cy="80" r="60" fill="none" stroke="#d6c17f" stroke-width="26" stroke-dasharray="50.27 376.99" stroke-dashoffset="-50.27" transform="rotate(-90 80 80)"/><circle cx="80" cy="80" r="60" fill="none" stroke="#3fa9c9" stroke-width="26" stroke-dasharray="25.13 376.99" stroke-dashoffset="-100.53" transform="rotate(-90 80 80)"/><circle cx="80" cy="80" r="60" fill="none" stroke="#e0a951" stroke-width="26" stroke-dasharray="25.13 376.99" stroke-dashoffset="-125.66" transform="rotate(-90 80 80)"/><circle cx="80" cy="80" r="60" fill="none" stroke="#c97fd6" stroke-width="26" stroke-dasharray="25.13 376.99" stroke-dashoffset="-150.80" transform="rotate(-90 80 80)"/><circle cx="80" cy="80" r="60" fill="none" stroke="#8fa6ff" stroke-width="26" stroke-dasharray="25.13 376.99" stroke-dashoffset="-175.93" transform="rotate(-90 80 80)"/><circle cx="80" cy="80" r="60" fill="none" stroke="#4fae82" stroke-width="26" stroke-dasharray="25.13 376.99" stroke-dashoffset="-201.06" transform="rotate(-90 80 80)"/><circle cx="80" cy="80" r="60" fill="none" stroke="#a17fd6" stroke-width="26" stroke-dasharray="25.13 376.99" stroke-dashoffset="-226.19" transform="rotate(-90 80 80)"/><circle cx="80" cy="80" r="60" fill="none" stroke="#e2726b" stroke-width="26" stroke-dasharray="25.13 376.99" stroke-dashoffset="-251.33" transform="rotate(-90 80 80)"/><circle cx="80" cy="80" r="60" fill="none" stroke="#6bc5e2" stroke-width="26" stroke-dasharray="25.13 376.99" stroke-dashoffset="-276.46" transform="rotate(-90 80 80)"/><circle cx="80" cy="80" r="60" fill="none" stroke="#5aa8c2" stroke-width="26" stroke-dasharray="25.13 376.99" stroke-dashoffset="-301.59" transform="rotate(-90 80 80)"/><circle cx="80" cy="80" r="60" fill="none" stroke="#e2a06b" stroke-width="26" stroke-dasharray="25.13 376.99" stroke-dashoffset="-326.73" transform="rotate(-90 80 80)"/><circle cx="80" cy="80" r="60" fill="none" stroke="#b98fd6" stroke-width="26" stroke-dasharray="25.13 376.99" stroke-dashoffset="-351.86" transform="rotate(-90 80 80)"/><circle cx="80" cy="80" r="43.0" fill="var(--panel)"/><text x="80" y="78" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="20">15</text><text x="80" y="96" text-anchor="middle" fill="var(--ink-dim)" font-family="JetBrains Mono" font-size="9">TARGETS</text></svg><div class="legend"><div><span class="sw" style="background:#6fd9a0"></span>Kinase / signal transduction <span style="color:var(--ink-dim)">(2)</span></div><div><span class="sw" style="background:#d6c17f"></span>Enzyme / inflammation-tumor microenvironment <span style="color:var(--ink-dim)">(2)</span></div><div><span class="sw" style="background:#3fa9c9"></span>Transcription factor <span style="color:var(--ink-dim)">(1)</span></div><div><span class="sw" style="background:#e0a951"></span>Enzyme / protease (invasion-metastasis) <span style="color:var(--ink-dim)">(1)</span></div><div><span class="sw" style="background:#c97fd6"></span>Enzyme / apoptosis executioner <span style="color:var(--ink-dim)">(1)</span></div><div><span class="sw" style="background:#8fa6ff"></span>Cell cycle regulator <span style="color:var(--ink-dim)">(1)</span></div><div><span class="sw" style="background:#4fae82"></span>Tumor suppressor / transcription factor <span style="color:var(--ink-dim)">(1)</span></div><div><span class="sw" style="background:#a17fd6"></span>Enzyme / apoptosis initiator (intrinsic pathway) <span style="color:var(--ink-dim)">(1)</span></div><div><span class="sw" style="background:#e2726b"></span>Apoptosis regulator (pro-apoptotic) <span style="color:var(--ink-dim)">(1)</span></div><div><span class="sw" style="background:#6bc5e2"></span>ER stress / immunogenic cell death marker <span style="color:var(--ink-dim)">(1)</span></div><div><span class="sw" style="background:#5aa8c2"></span>Damage-associated molecular pattern / ER stress marker <span style="color:var(--ink-dim)">(1)</span></div><div><span class="sw" style="background:#e2a06b"></span>Apoptosis regulator (anti-apoptotic) <span style="color:var(--ink-dim)">(1)</span></div><div><span class="sw" style="background:#b98fd6"></span>Enzyme / post-translational modification (Ras pathway) <span style="color:var(--ink-dim)">(1)</span></div></div></div>
+    </div>
+  </div>
+
+  <div class="panel full">
+    <h2><span>05</span> Predicted Targets — ranked by combined 2D+3D similarity</h2>
+    <table class="targets">
+      <thead><tr><th>#</th><th>Target</th><th>Score (2D · 3D)</th><th>Most similar reference ligand</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="rank">01</td>
+          <td><strong>PIK3CA (PI3K catalytic subunit)</strong><span style="font-family:var(--mono);font-size:10px;border:1px solid #6fd9a0;color:#6fd9a0;border-radius:8px;padding:1px 7px;margin-left:6px">DIRECT</span>
+              <div class="tclass">Kinase / signal transduction</div>
+              <div class="uniprot">P42336</div></td>
+          <td>
+            <span class="pbar-wrap"><span class="pbar" style="width:100%"></span></span>
+            <span class="pval">1.00</span><br>
+            <span class="note">2D 1.00 &middot; 3D 1.00</span>
+          </td>
+          <td>alpha-Pinene<div class="note">alpha-Pinene reduced PI3K protein expression dose-dependently in MDA-MB-231 breast cancer cells (Scialert 2021)</div></td>
+        </tr>
+        <tr>
+          <td class="rank">02</td>
+          <td><strong>AKT1</strong><span style="font-family:var(--mono);font-size:10px;border:1px solid #6fd9a0;color:#6fd9a0;border-radius:8px;padding:1px 7px;margin-left:6px">DIRECT</span>
+              <div class="tclass">Kinase / signal transduction</div>
+              <div class="uniprot">P31749</div></td>
+          <td>
+            <span class="pbar-wrap"><span class="pbar" style="width:100%"></span></span>
+            <span class="pval">1.00</span><br>
+            <span class="note">2D 1.00 &middot; 3D 1.00</span>
+          </td>
+          <td>alpha-Pinene<div class="note">alpha-Pinene reduced AKT protein expression in MDA-MB-231 breast cancer cells; also implicated via ERK/AKT in NK-cell anticancer studies</div></td>
+        </tr>
+        <tr>
+          <td class="rank">03</td>
+          <td><strong>RELA (NF-kB p65 subunit)</strong><span style="font-family:var(--mono);font-size:10px;border:1px solid #6fd9a0;color:#6fd9a0;border-radius:8px;padding:1px 7px;margin-left:6px">DIRECT</span>
+              <div class="tclass">Transcription factor</div>
+              <div class="uniprot">Q04206</div></td>
+          <td>
+            <span class="pbar-wrap"><span class="pbar" style="width:100%"></span></span>
+            <span class="pval">1.00</span><br>
+            <span class="note">2D 1.00 &middot; 3D 1.00</span>
+          </td>
+          <td>alpha-Pinene<div class="note">alpha-Pinene reduced NF-kB protein expression in MDA-MB-231 cells, linked to oxidative-stress-induced apoptosis</div></td>
+        </tr>
+        <tr>
+          <td class="rank">04</td>
+          <td><strong>MMP9</strong><span style="font-family:var(--mono);font-size:10px;border:1px solid #6fd9a0;color:#6fd9a0;border-radius:8px;padding:1px 7px;margin-left:6px">DIRECT</span>
+              <div class="tclass">Enzyme / protease (invasion-metastasis)</div>
+              <div class="uniprot">P14780</div></td>
+          <td>
+            <span class="pbar-wrap"><span class="pbar" style="width:100%"></span></span>
+            <span class="pval">1.00</span><br>
+            <span class="note">2D 1.00 &middot; 3D 1.00</span>
+          </td>
+          <td>alpha-Pinene<div class="note">alpha-Pinene inhibited MMP-9 expression in human breast cancer cells, reducing invasive capacity</div></td>
+        </tr>
+        <tr>
+          <td class="rank">05</td>
+          <td><strong>CASP3</strong><span style="font-family:var(--mono);font-size:10px;border:1px solid #6fd9a0;color:#6fd9a0;border-radius:8px;padding:1px 7px;margin-left:6px">DIRECT</span>
+              <div class="tclass">Enzyme / apoptosis executioner</div>
+              <div class="uniprot">P42574</div></td>
+          <td>
+            <span class="pbar-wrap"><span class="pbar" style="width:100%"></span></span>
+            <span class="pval">1.00</span><br>
+            <span class="note">2D 1.00 &middot; 3D 1.00</span>
+          </td>
+          <td>alpha-Pinene<div class="note">alpha-Pinene increased caspase-3 activity in human ovarian cancer (PA-1) cells, driving apoptosis</div></td>
+        </tr>
+        <tr>
+          <td class="rank">06</td>
+          <td><strong>CCNB1 / CDK1 (G2/M checkpoint)</strong><span style="font-family:var(--mono);font-size:10px;border:1px solid #6fd9a0;color:#6fd9a0;border-radius:8px;padding:1px 7px;margin-left:6px">DIRECT</span>
+              <div class="tclass">Cell cycle regulator</div>
+              <div class="uniprot">P14635</div></td>
+          <td>
+            <span class="pbar-wrap"><span class="pbar" style="width:100%"></span></span>
+            <span class="pval">1.00</span><br>
+            <span class="note">2D 1.00 &middot; 3D 1.00</span>
+          </td>
+          <td>alpha-Pinene<div class="note">alpha-Pinene induced G2/M cell-cycle arrest in ovarian and hepatocellular carcinoma cells</div></td>
+        </tr>
+        <tr>
+          <td class="rank">07</td>
+          <td><strong>TP53</strong><span style="font-family:var(--mono);font-size:10px;border:1px solid #e0a951;color:#e0a951;border-radius:8px;padding:1px 7px;margin-left:6px">ANALOGUE</span>
+              <div class="tclass">Tumor suppressor / transcription factor</div>
+              <div class="uniprot">P04637</div></td>
+          <td>
+            <span class="pbar-wrap"><span class="pbar" style="width:43%"></span></span>
+            <span class="pval">0.43</span><br>
+            <span class="note">2D 0.19 &middot; 3D 0.67</span>
+          </td>
+          <td>Camphor<div class="note">Camphor-derived sulfonamides triggered nuclear p53 translocation and autophagy in A549 lung cancer cells (bicyclic bornane-skeleton relative of camphene)</div></td>
+        </tr>
+        <tr>
+          <td class="rank">08</td>
+          <td><strong>CASP9</strong><span style="font-family:var(--mono);font-size:10px;border:1px solid #6fd9a0;color:#6fd9a0;border-radius:8px;padding:1px 7px;margin-left:6px">DIRECT</span>
+              <div class="tclass">Enzyme / apoptosis initiator (intrinsic pathway)</div>
+              <div class="uniprot">P55211</div></td>
+          <td>
+            <span class="pbar-wrap"><span class="pbar" style="width:41%"></span></span>
+            <span class="pval">0.41</span><br>
+            <span class="note">2D 0.23 &middot; 3D 0.59</span>
+          </td>
+          <td>Camphene<div class="note">Camphene-induced apoptosis proceeds via the intrinsic (mitochondrial) pathway, implicating caspase-9</div></td>
+        </tr>
+        <tr>
+          <td class="rank">09</td>
+          <td><strong>BAX</strong><span style="font-family:var(--mono);font-size:10px;border:1px solid #6fd9a0;color:#6fd9a0;border-radius:8px;padding:1px 7px;margin-left:6px">DIRECT</span>
+              <div class="tclass">Apoptosis regulator (pro-apoptotic)</div>
+              <div class="uniprot">Q07812</div></td>
+          <td>
+            <span class="pbar-wrap"><span class="pbar" style="width:41%"></span></span>
+            <span class="pval">0.41</span><br>
+            <span class="note">2D 0.23 &middot; 3D 0.59</span>
+          </td>
+          <td>Camphene<div class="note">Camphene caused loss of mitochondrial membrane potential consistent with Bax-mediated intrinsic apoptosis</div></td>
+        </tr>
+        <tr>
+          <td class="rank">10</td>
+          <td><strong>CALR (calreticulin)</strong><span style="font-family:var(--mono);font-size:10px;border:1px solid #6fd9a0;color:#6fd9a0;border-radius:8px;padding:1px 7px;margin-left:6px">DIRECT</span>
+              <div class="tclass">ER stress / immunogenic cell death marker</div>
+              <div class="uniprot">P27797</div></td>
+          <td>
+            <span class="pbar-wrap"><span class="pbar" style="width:41%"></span></span>
+            <span class="pval">0.41</span><br>
+            <span class="note">2D 0.23 &middot; 3D 0.59</span>
+          </td>
+          <td>Camphene<div class="note">Camphene triggered ER stress with calreticulin exposure in melanoma cells (immunogenic apoptosis marker)</div></td>
+        </tr>
+        <tr>
+          <td class="rank">11</td>
+          <td><strong>HMGB1</strong><span style="font-family:var(--mono);font-size:10px;border:1px solid #6fd9a0;color:#6fd9a0;border-radius:8px;padding:1px 7px;margin-left:6px">DIRECT</span>
+              <div class="tclass">Damage-associated molecular pattern / ER stress marker</div>
+              <div class="uniprot">P09429</div></td>
+          <td>
+            <span class="pbar-wrap"><span class="pbar" style="width:41%"></span></span>
+            <span class="pval">0.41</span><br>
+            <span class="note">2D 0.23 &middot; 3D 0.59</span>
+          </td>
+          <td>Camphene<div class="note">Camphene induced HMGB1 release alongside Ca2+ efflux, consistent with ER-stress-driven apoptosis</div></td>
+        </tr>
+        <tr>
+          <td class="rank">12</td>
+          <td><strong>BCL2</strong><span style="font-family:var(--mono);font-size:10px;border:1px solid #e0a951;color:#e0a951;border-radius:8px;padding:1px 7px;margin-left:6px">ANALOGUE</span>
+              <div class="tclass">Apoptosis regulator (anti-apoptotic)</div>
+              <div class="uniprot">P10415</div></td>
+          <td>
+            <span class="pbar-wrap"><span class="pbar" style="width:36%"></span></span>
+            <span class="pval">0.36</span><br>
+            <span class="note">2D 0.21 &middot; 3D 0.51</span>
+          </td>
+          <td>D-Limonene<div class="note">D-limonene downregulated Bcl-2 mRNA in MCF-7 breast cancer cells</div></td>
+        </tr>
+        <tr>
+          <td class="rank">13</td>
+          <td><strong>NOS2 (iNOS)</strong><span style="font-family:var(--mono);font-size:10px;border:1px solid #e0a951;color:#e0a951;border-radius:8px;padding:1px 7px;margin-left:6px">ANALOGUE</span>
+              <div class="tclass">Enzyme / inflammation-tumor microenvironment</div>
+              <div class="uniprot">P35228</div></td>
+          <td>
+            <span class="pbar-wrap"><span class="pbar" style="width:36%"></span></span>
+            <span class="pval">0.36</span><br>
+            <span class="note">2D 0.21 &middot; 3D 0.51</span>
+          </td>
+          <td>D-Limonene<div class="note">D-limonene downregulated iNOS expression in MCF-7 breast cancer cells</div></td>
+        </tr>
+        <tr>
+          <td class="rank">14</td>
+          <td><strong>PTGS2 (COX-2)</strong><span style="font-family:var(--mono);font-size:10px;border:1px solid #e0a951;color:#e0a951;border-radius:8px;padding:1px 7px;margin-left:6px">ANALOGUE</span>
+              <div class="tclass">Enzyme / inflammation-tumor microenvironment</div>
+              <div class="uniprot">P35354</div></td>
+          <td>
+            <span class="pbar-wrap"><span class="pbar" style="width:36%"></span></span>
+            <span class="pval">0.36</span><br>
+            <span class="note">2D 0.21 &middot; 3D 0.51</span>
+          </td>
+          <td>D-Limonene<div class="note">D-limonene downregulated COX-2 expression in MCF-7 breast cancer cells</div></td>
+        </tr>
+        <tr>
+          <td class="rank">15</td>
+          <td><strong>FNTA (farnesyltransferase alpha)</strong><span style="font-family:var(--mono);font-size:10px;border:1px solid #e0a951;color:#e0a951;border-radius:8px;padding:1px 7px;margin-left:6px">ANALOGUE</span>
+              <div class="tclass">Enzyme / post-translational modification (Ras pathway)</div>
+              <div class="uniprot">P49354</div></td>
+          <td>
+            <span class="pbar-wrap"><span class="pbar" style="width:33%"></span></span>
+            <span class="pval">0.33</span><br>
+            <span class="note">2D 0.17 &middot; 3D 0.49</span>
+          </td>
+          <td>Perillyl alcohol<div class="note">Perillyl alcohol (monocyclic monoterpenoid, clinical-stage anticancer agent) inhibits protein farnesylation, blocking Ras oncogenic signalling</div></td>
+        </tr></tbody>
+    </table>
+  </div>
+
+  <div class="disclaimer">
+    <b>Method &amp; limitations (v2, cancer-focused, human-only):</b> targets are ranked by
+    2D fingerprint (ECFP4/Morgan Tanimoto) and 3D shape similarity (Open3DAlign +
+    volumetric shape Tanimoto) to a small, literature-curated library of HUMAN cancer-pathway
+    proteins reported for these compounds or their closest structural relatives — the same
+    nearest-neighbor logic SwissTargetPrediction uses, at much smaller scale (~9 reference
+    ligands vs. SwissTargetPrediction's ~370,000-compound ChEMBL/STITCH database over ~3,000
+    targets). Every row is tagged <b style="color:#6fd9a0">DIRECT</b> (reported in an actual
+    experimental study on this exact compound in cancer cells) or
+    <b style="color:#e0a951">ANALOGUE</b> (inferred from a structurally related monoterpenoid —
+    e.g. beta-phellandrene targets are proxied via its constitutional isomer D-limonene, since
+    no dedicated cancer-mechanism study on beta-phellandrene itself was found). Scores are
+    relative similarity measures, not binding probabilities or affinities. UniProt accessions
+    were compiled from general knowledge, not queried live against UniProt — verify the ones
+    you plan to carry into docking/PPI work. Treat this as a hypothesis-generation step for
+    Phase 1.2 of the network pharmacology workflow, to be followed by disease-target overlap,
+    PPI/pathway analysis, and — ideally — confirmation against ChEMBL/PubChem BioAssay.
+  </div>
+
+  <footer>Generated locally with RDKit &middot; no external prediction service used &middot; not SwissTargetPrediction output</footer>
+</div>
+
+<script>
+  const viewer = $3Dmol.createViewer("viewer_HOLDER", {backgroundColor: "#0a0f0d"});
+  const molblock = `
+     RDKit          3D
+
+ 26 27  0  0  0  0  0  0  0  0999 V2000
+    2.6600   -0.9935    0.6292 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.5175   -0.0906    0.3074 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.3549    1.1610    0.7827 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.1391    1.9831    0.4041 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.7567    1.1591   -0.5459 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.1126    0.5392   -1.6901 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.4422   -0.5771   -0.6324 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.0401   -0.3408   -0.0934 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -2.1410   -1.0676   -0.8914 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.3153   -0.5882    1.3957 C   0  0  0  0  0  0  0  0  0  0  0  0
+    2.2960   -1.9123    1.0999 H   0  0  0  0  0  0  0  0  0  0  0  0
+    3.3700   -0.5214    1.3158 H   0  0  0  0  0  0  0  0  0  0  0  0
+    3.2011   -1.2621   -0.2836 H   0  0  0  0  0  0  0  0  0  0  0  0
+    2.0782    1.6048    1.4602 H   0  0  0  0  0  0  0  0  0  0  0  0
+    0.4621    2.9058   -0.0902 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.4176    2.2607    1.3052 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.6335    1.7218   -0.8820 H   0  0  0  0  0  0  0  0  0  0  0  0
+    0.9520    1.1445   -2.0509 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.4342    0.2046   -2.5773 H   0  0  0  0  0  0  0  0  0  0  0  0
+    0.6455   -1.5682   -1.0492 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -2.1257   -2.1414   -0.6730 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -2.0424   -0.9603   -1.9741 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -3.1296   -0.6813   -0.6190 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.2891   -1.6610    1.6176 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.5989   -0.1072    2.0648 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -2.3072   -0.2117    1.6701 H   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0
+  2  3  2  0
+  3  4  1  0
+  4  5  1  0
+  5  6  1  0
+  6  7  1  0
+  7  8  1  0
+  8  9  1  0
+  8 10  1  0
+  7  2  1  0
+  8  5  1  0
+  1 11  1  0
+  1 12  1  0
+  1 13  1  0
+  3 14  1  0
+  4 15  1  0
+  4 16  1  0
+  5 17  1  0
+  6 18  1  0
+  6 19  1  0
+  7 20  1  0
+  9 21  1  0
+  9 22  1  0
+  9 23  1  0
+ 10 24  1  0
+ 10 25  1  0
+ 10 26  1  0
+M  END
+`;
+  viewer.addModel(molblock, "mol");
+  viewer.setStyle({}, {stick:{radius:0.15, colorscheme:'Jmol'}, sphere:{scale:0.28, colorscheme:'Jmol'}});
+  viewer.zoomTo();
+  viewer.render();
+  viewer.spin(false);
+</script>
+</body></html>

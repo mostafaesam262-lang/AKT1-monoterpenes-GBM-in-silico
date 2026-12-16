@@ -1,0 +1,180 @@
+MODEL 1
+REMARK VINA RESULT:    -3.547      0.000      0.000
+REMARK INTER + INTRA:          -3.547
+REMARK INTER:                  -3.547
+REMARK INTRA:                   0.000
+REMARK UNBOUND:                 0.000
+ROOT
+ATOM      1  C   UNL     1      61.280  36.359  64.590  1.00  0.00    -0.001 C 
+ATOM      2  C   UNL     1      59.792  35.921  64.383  1.00  0.00    -0.011 C 
+ATOM      3  C   UNL     1      61.508  34.628  63.196  1.00  0.00    +0.015 C 
+ATOM      4  C   UNL     1      61.898  36.105  63.205  1.00  0.00    +0.012 C 
+ATOM      5  C   UNL     1      62.080  35.333  65.425  1.00  0.00    +0.005 C 
+ATOM      6  C   UNL     1      62.171  34.116  64.484  1.00  0.00    +0.008 C 
+ATOM      7  C   UNL     1      60.016  34.734  63.450  1.00  0.00    -0.068 C 
+ATOM      8  C   UNL     1      59.084  35.526  65.686  1.00  0.00    +0.016 C 
+ATOM      9  C   UNL     1      58.979  37.039  63.704  1.00  0.00    +0.016 C 
+ATOM     10  C   UNL     1      59.085  33.939  62.911  1.00  0.00    +0.008 C 
+ENDROOT
+TORSDOF 0
+ENDMDL
+MODEL 2
+REMARK VINA RESULT:    -3.539      0.996      2.960
+REMARK INTER + INTRA:          -3.539
+REMARK INTER:                  -3.539
+REMARK INTRA:                   0.000
+REMARK UNBOUND:                 0.000
+ROOT
+ATOM      1  C   UNL     1      61.046  36.247  63.483  1.00  0.00    -0.001 C 
+ATOM      2  C   UNL     1      61.466  36.297  64.990  1.00  0.00    -0.011 C 
+ATOM      3  C   UNL     1      59.094  35.885  64.509  1.00  0.00    +0.015 C 
+ATOM      4  C   UNL     1      59.651  36.893  63.504  1.00  0.00    +0.012 C 
+ATOM      5  C   UNL     1      60.666  34.819  63.030  1.00  0.00    +0.005 C 
+ATOM      6  C   UNL     1      59.357  34.549  63.796  1.00  0.00    +0.008 C 
+ATOM      7  C   UNL     1      60.107  36.022  65.629  1.00  0.00    -0.068 C 
+ATOM      8  C   UNL     1      62.521  35.248  65.365  1.00  0.00    +0.016 C 
+ATOM      9  C   UNL     1      62.006  37.690  65.365  1.00  0.00    +0.016 C 
+ATOM     10  C   UNL     1      59.826  35.949  66.935  1.00  0.00    +0.008 C 
+ENDROOT
+TORSDOF 0
+ENDMDL
+MODEL 3
+REMARK VINA RESULT:    -3.193     15.763     17.097
+REMARK INTER + INTRA:          -3.193
+REMARK INTER:                  -3.193
+REMARK INTRA:                   0.000
+REMARK UNBOUND:                 0.000
+ROOT
+ATOM      1  C   UNL     1      61.856  17.656  66.715  1.00  0.00    -0.001 C 
+ATOM      2  C   UNL     1      60.764  18.382  67.571  1.00  0.00    -0.011 C 
+ATOM      3  C   UNL     1      61.513  19.517  65.528  1.00  0.00    +0.015 C 
+ATOM      4  C   UNL     1      62.703  18.827  66.193  1.00  0.00    +0.012 C 
+ATOM      5  C   UNL     1      61.290  17.125  65.378  1.00  0.00    +0.005 C 
+ATOM      6  C   UNL     1      60.990  18.416  64.592  1.00  0.00    +0.008 C 
+ATOM      7  C   UNL     1      60.560  19.620  66.704  1.00  0.00    -0.068 C 
+ATOM      8  C   UNL     1      59.479  17.561  67.746  1.00  0.00    +0.016 C 
+ATOM      9  C   UNL     1      61.309  18.741  68.967  1.00  0.00    +0.016 C 
+ATOM     10  C   UNL     1      59.729  20.642  66.933  1.00  0.00    +0.008 C 
+ENDROOT
+TORSDOF 0
+ENDMDL
+MODEL 4
+REMARK VINA RESULT:    -3.121     15.380     16.719
+REMARK INTER + INTRA:          -3.121
+REMARK INTER:                  -3.121
+REMARK INTRA:                   0.000
+REMARK UNBOUND:                 0.000
+ROOT
+ATOM      1  C   UNL     1      60.640  18.981  65.251  1.00  0.00    -0.001 C 
+ATOM      2  C   UNL     1      60.040  19.205  66.680  1.00  0.00    -0.011 C 
+ATOM      3  C   UNL     1      62.300  18.258  66.559  1.00  0.00    +0.015 C 
+ATOM      4  C   UNL     1      61.447  17.685  65.429  1.00  0.00    +0.012 C 
+ATOM      5  C   UNL     1      61.790  19.965  64.940  1.00  0.00    +0.005 C 
+ATOM      6  C   UNL     1      62.907  19.505  65.896  1.00  0.00    +0.008 C 
+ATOM      7  C   UNL     1      61.219  18.719  67.517  1.00  0.00    -0.068 C 
+ATOM      8  C   UNL     1      59.672  20.668  66.965  1.00  0.00    +0.016 C 
+ATOM      9  C   UNL     1      58.786  18.335  66.892  1.00  0.00    +0.016 C 
+ATOM     10  C   UNL     1      61.297  18.663  68.851  1.00  0.00    +0.008 C 
+ENDROOT
+TORSDOF 0
+ENDMDL
+MODEL 5
+REMARK VINA RESULT:    -3.087      1.483      3.367
+REMARK INTER + INTRA:          -3.087
+REMARK INTER:                  -3.087
+REMARK INTRA:                   0.000
+REMARK UNBOUND:                 0.000
+ROOT
+ATOM      1  C   UNL     1      60.259  37.099  65.935  1.00  0.00    -0.001 C 
+ATOM      2  C   UNL     1      61.704  36.527  66.121  1.00  0.00    -0.011 C 
+ATOM      3  C   UNL     1      60.332  35.528  64.348  1.00  0.00    +0.015 C 
+ATOM      4  C   UNL     1      59.451  35.847  65.555  1.00  0.00    +0.012 C 
+ATOM      5  C   UNL     1      60.117  37.909  64.626  1.00  0.00    +0.005 C 
+ATOM      6  C   UNL     1      60.239  36.829  63.534  1.00  0.00    +0.008 C 
+ATOM      7  C   UNL     1      61.699  35.486  65.005  1.00  0.00    -0.068 C 
+ATOM      8  C   UNL     1      62.806  37.581  65.945  1.00  0.00    +0.016 C 
+ATOM      9  C   UNL     1      61.864  35.879  67.510  1.00  0.00    +0.016 C 
+ATOM     10  C   UNL     1      62.689  34.651  64.671  1.00  0.00    +0.008 C 
+ENDROOT
+TORSDOF 0
+ENDMDL
+MODEL 6
+REMARK VINA RESULT:    -3.056     14.594     16.281
+REMARK INTER + INTRA:          -3.056
+REMARK INTER:                  -3.056
+REMARK INTRA:                   0.000
+REMARK UNBOUND:                 0.000
+ROOT
+ATOM      1  C   UNL     1      53.052  22.432  58.562  1.00  0.00    -0.001 C 
+ATOM      2  C   UNL     1      52.560  21.406  59.638  1.00  0.00    -0.011 C 
+ATOM      3  C   UNL     1      52.345  23.788  60.191  1.00  0.00    +0.015 C 
+ATOM      4  C   UNL     1      53.645  23.559  59.423  1.00  0.00    +0.012 C 
+ATOM      5  C   UNL     1      51.879  23.195  57.906  1.00  0.00    +0.005 C 
+ATOM      6  C   UNL     1      51.351  24.075  59.054  1.00  0.00    +0.008 C 
+ATOM      7  C   UNL     1      52.074  22.385  60.703  1.00  0.00    -0.068 C 
+ATOM      8  C   UNL     1      51.447  20.477  59.133  1.00  0.00    +0.016 C 
+ATOM      9  C   UNL     1      53.729  20.540  60.145  1.00  0.00    +0.016 C 
+ATOM     10  C   UNL     1      51.539  22.089  61.892  1.00  0.00    +0.008 C 
+ENDROOT
+TORSDOF 0
+ENDMDL
+MODEL 7
+REMARK VINA RESULT:    -3.049     16.542     17.918
+REMARK INTER + INTRA:          -3.049
+REMARK INTER:                  -3.049
+REMARK INTRA:                   0.000
+REMARK UNBOUND:                 0.000
+ROOT
+ATOM      1  C   UNL     1      53.149  18.967  60.654  1.00  0.00    -0.001 C 
+ATOM      2  C   UNL     1      52.503  19.346  62.029  1.00  0.00    -0.011 C 
+ATOM      3  C   UNL     1      52.666  21.127  60.348  1.00  0.00    +0.015 C 
+ATOM      4  C   UNL     1      53.914  20.247  60.281  1.00  0.00    +0.012 C 
+ATOM      5  C   UNL     1      52.110  18.940  59.510  1.00  0.00    +0.005 C 
+ATOM      6  C   UNL     1      51.729  20.425  59.352  1.00  0.00    +0.008 C 
+ATOM      7  C   UNL     1      52.178  20.810  61.749  1.00  0.00    -0.068 C 
+ATOM      8  C   UNL     1      51.257  18.516  62.368  1.00  0.00    +0.016 C 
+ATOM      9  C   UNL     1      53.520  19.191  63.175  1.00  0.00    +0.016 C 
+ATOM     10  C   UNL     1      51.604  21.686  62.581  1.00  0.00    +0.008 C 
+ENDROOT
+TORSDOF 0
+ENDMDL
+MODEL 8
+REMARK VINA RESULT:    -3.014     16.384     17.821
+REMARK INTER + INTRA:          -3.014
+REMARK INTER:                  -3.014
+REMARK INTRA:                   0.000
+REMARK UNBOUND:                 0.000
+ROOT
+ATOM      1  C   UNL     1      61.240  16.678  66.531  1.00  0.00    -0.001 C 
+ATOM      2  C   UNL     1      61.838  18.100  66.796  1.00  0.00    -0.011 C 
+ATOM      3  C   UNL     1      60.422  17.842  64.808  1.00  0.00    +0.015 C 
+ATOM      4  C   UNL     1      61.270  16.585  64.997  1.00  0.00    +0.012 C 
+ATOM      5  C   UNL     1      59.713  16.635  66.766  1.00  0.00    +0.005 C 
+ATOM      6  C   UNL     1      59.160  17.498  65.616  1.00  0.00    +0.008 C 
+ATOM      7  C   UNL     1      61.230  18.844  65.611  1.00  0.00    -0.068 C 
+ATOM      8  C   UNL     1      61.421  18.696  68.148  1.00  0.00    +0.016 C 
+ATOM      9  C   UNL     1      63.377  18.071  66.728  1.00  0.00    +0.016 C 
+ATOM     10  C   UNL     1      61.392  20.133  65.293  1.00  0.00    +0.008 C 
+ENDROOT
+TORSDOF 0
+ENDMDL
+MODEL 9
+REMARK VINA RESULT:    -2.993     14.517     16.372
+REMARK INTER + INTRA:          -2.993
+REMARK INTER:                  -2.993
+REMARK INTRA:                   0.000
+REMARK UNBOUND:                 0.000
+ROOT
+ATOM      1  C   UNL     1      51.277  22.827  59.561  1.00  0.00    -0.001 C 
+ATOM      2  C   UNL     1      51.645  21.590  60.448  1.00  0.00    -0.011 C 
+ATOM      3  C   UNL     1      53.324  22.329  58.818  1.00  0.00    +0.015 C 
+ATOM      4  C   UNL     1      51.929  22.476  58.214  1.00  0.00    +0.012 C 
+ATOM      5  C   UNL     1      52.105  24.078  59.934  1.00  0.00    +0.005 C 
+ATOM      6  C   UNL     1      53.528  23.699  59.483  1.00  0.00    +0.008 C 
+ATOM      7  C   UNL     1      53.047  21.316  59.913  1.00  0.00    -0.068 C 
+ATOM      8  C   UNL     1      51.632  21.892  61.953  1.00  0.00    +0.016 C 
+ATOM      9  C   UNL     1      50.686  20.415  60.177  1.00  0.00    +0.016 C 
+ATOM     10  C   UNL     1      53.885  20.346  60.295  1.00  0.00    +0.008 C 
+ENDROOT
+TORSDOF 0
+ENDMDL
